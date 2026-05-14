@@ -1,0 +1,75 @@
+<div class="card shadow-sm max-w-md mx-auto mt-4">
+  <div class="card-header bg-white">
+    <h4 class="mb-0 text-center">Lista de Filmes</h4>
+  </div>
+</div>
+
+
+<div class="container mt-4">
+  <div class="row mb-4 justify-content-center">
+    <div class="col-md-6">
+      <!-- CAMPO DE BUSCA -->
+      <!-- O (input) chama a nossa função sempre que uma tecla é pressionada -->
+      <input
+        type="text"
+        class="form-control form-control-lg shadow-sm"
+        placeholder="🔍 Buscar filme pelo título..."
+        (input)="atualizarBusca($event)"
+      >
+    </div>
+  </div>
+
+<!-- Loading -->
+  @if (isLoading()) {
+    <div class="text-center ">
+      <span class="spinner-border text-primary " aria-hidden="true"></span>
+      <p>Carregando lista de filmes...</p>
+    </div>
+  }
+
+
+<div class="container mt-4">
+  <div class="row">
+    @for (filme of filmeFiltrado(); track filme.id) {
+      <div class="col-md-4 mb-4">
+        <div class="card h-100">
+          <img [src]="filme.image" class="card-img-top" alt="Imagem do filme" />
+
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">
+              {{ filme.title }}
+            </h5>
+
+            <p class="card-text">
+              📅 Ano: <strong>{{ filme.release_date }}</strong>
+            </p>
+
+            <p class="card-text mb-3">
+              ⭐ Pontuação:
+              <!-- Bônus: Mudando a cor dependendo da nota! -->
+              <span
+                class="badge"
+                [class.text-bg-success]="filme.rt_score >= 80"
+                [class.text-bg-warning]="
+                  filme.rt_score >= 60 && filme.rt_score < 80
+                "
+                [class.text-bg-danger]="filme.rt_score < 60"
+              >
+                {{ filme.rt_score }}
+              </span>
+            </p>
+
+            <a
+              [routerLink]="['/detalhes', filme.id]"
+              class="btn btn-primary mt-auto"
+            >
+              Detalhes
+            </a>
+
+
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</div>

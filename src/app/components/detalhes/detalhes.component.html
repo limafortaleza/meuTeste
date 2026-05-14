@@ -1,0 +1,72 @@
+<div class="container mt-5">
+  <!-- Loading -->
+  @if (isLoading()) {
+    <div class="text-center">
+      <span class="spinner-border text-primary" aria-hidden="true"></span>
+      <p>Carregando detalhes do filme...</p>
+    </div>
+  }
+
+  <!-- Erro 404 ou outros erros -->
+  @if (mensagemErro()) {
+    <div class="row justify-content-center mt-5">
+      <div class="col-md-6 text-center">
+        <h1 class="display-1 text-muted mb-4">404</h1>
+        <h3 class="mb-3">Oops! Filme não encontrado na nossa biblioteca.</h3>
+        <p class="text-muted mb-4">A magia pode estar em outro lugar. Verifique o endereço ou volte para a galeria.</p>
+
+        <a [routerLink]="['/home']" class="btn btn-primary btn-lg">
+           ⬅ Voltar para a Galeria
+        </a>
+      </div>
+    </div>
+  }
+
+  <!-- Conteúdo do Filme -->
+  @if (filme()) {
+    <div class="card shadow-lg border-0 mb-5">
+      <div class="row g-0">
+        <!-- Coluna da Imagem -->
+        <div class="col-md-4">
+          <img
+            [src]="filme().image"
+            class="img-fluid rounded-start h-100 object-fit-cover"
+            [alt]="filme().title"
+          />
+        </div>
+
+        <!-- Coluna do Texto -->
+        <div class="col-md-8">
+          <div class="card-body p-4">
+            <h2 class="card-title mb-1">{{ filme().title }}</h2>
+            <h5 class="text-muted mb-4">{{ filme().original_title }}</h5>
+
+            <div class="row mb-4">
+              <div class="col-sm-6">
+                <p><strong>🎬 Diretor:</strong> {{ filme().director }}</p>
+                <p><strong>📅 Ano:</strong> {{ filme().release_date }}</p>
+              </div>
+              <div class="col-sm-6">
+                <p>
+                  <strong>⏱️ Duração:</strong>
+                  {{ filme().running_time }} minutos
+                </p>
+                <p><strong>⭐ Nota:</strong> {{ filme().rt_score }}/100</p>
+              </div>
+            </div>
+
+            <h5 class="fw-bold">Sinopse</h5>
+            <p class="card-text lh-lg">{{ filme().description }}</p>
+
+            <!-- Botão de Voltar -->
+            <a [routerLink]="['/home']" class="btn btn-outline-secondary mt-4">
+              ⬅ Voltar para a Galeria
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</div>
+
+
